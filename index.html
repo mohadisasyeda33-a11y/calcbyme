@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+#btns button{
+    width: 70px;
+    height: 70px;
+    border-radius: 40px;
+    background-color: hsl(0, 0%, 30%);
+    color: white;
+    font-size: larger;
+    margin:0.5px;
+    border:none;
+}
+ #btns button:hover{
+    background-color: hsl(0, 0%, 40%);
+
+}
+#btns button:active{
+    background-color: hsl(0, 0%, 50%);
+}
+#btns button.opera{
+    background-color: rgb(235, 175, 65);
+}
+#btns button.opi{
+    background-color: rgb(162, 30, 30);
+}
+#btns button.opi:hover{
+    background-color: rgb(190, 61, 61);
+}
+#btns button.opi:active{
+    background-color:rgb(202, 98, 98) ;
+}
+#btns button.opera:hover{
+    background:rgb(255, 193, 77) ;
+}
+#btns button.opera:active{
+    background-color: rgb(255, 201, 101);
+}
+#output{
+    width: 295px;
+    height: 65px;
+    color: white;
+    background-color:hsl(0,0%, 25%);
+    border-radius: 10px;
+    border: none;
+    font-size: 40px;
+    text-align: left;
+}
+#calculator{
+    background-color: black;
+    width: 300px;
+    border-radius:10px ;
+    align-items: center;
+}
+body{
+    justify-content: center;
+    height: 100px;
+    margin: 100px;
+}
+</style>
+</head>
+<body>
+    <div id="calculator">
+        <input id='output' readonly>
+        <div id="btns">
+            <button onclick="appendToOutput('+')" class="opera">+</button>
+            <button onclick="appendToOutput('-')" class="opera">-</button>
+        <button onclick="appendToOutput('*')" class="opera">*</button>
+        <button onclick="appendToOutput('/')" class="opera">/</button>
+        <button onclick="appendToOutput('9')">9</button>
+        <button onclick="appendToOutput('8')">8</button>
+        <button onclick="appendToOutput('7')">7</button>
+        <button onclick="appendToOutput('6')">6</button>
+        <button onclick="appendToOutput('5')">5</button>
+        <button onclick="appendToOutput('4')">4</button>
+        <button onclick="appendToOutput('3')">3</button>
+        <button onclick="appendToOutput('2')">2</button>
+        <button onclick="appendToOutput('1')">1</button>
+        <button onclick="appendToOutput('0')">0</button>
+        <button onclick="clearOutput()" class="opi">C</button>
+        <button onclick="calc()">=</button>
+        </div>
+    </div>
+<script>
+const output=document.getElementById('output');
+function appendToOutput(input){
+  output.value += input;
+}
+function clearOutput(){
+  output.value = '';
+}
+function calc(){
+  try{
+    output.value = eval(output.value);
+  }
+  catch(error){
+    output.value = 'Error';
+  }
+}
+</script>
+</body>
+</html>
